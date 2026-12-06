@@ -103,10 +103,13 @@ rotating `ENCRYPTION_KEY` or `API_TOKEN_SALT` later breaks stored data and token
 3. Set what visitors and signed-in users may do: Settings → Users & Permissions → Roles.
    - **Public**: nothing. Stories are private to their owner, and ownership only filters requests
      made by a signed-in user, so `find` on Public would list everyone's stories.
-   - **Authenticated**: `find`, `findOne`, `create`, `update` and `delete` on Story, Character,
-     Character-arc, Plot-line, Scene and Source, and Upload's `upload` (storyboard images). Leave
-     Upload's `destroy` off: uploaded files have no owner yet, so it would let any user delete any
-     file. Each user sees and edits only their own documents (README, "Ownership").
+   - **Authenticated**: nothing to do. The CMS grants it `find`, `findOne`, `create`, `update` and
+     `delete` on Story, Character, Character-arc, Plot-line, Scene and Source, and Upload's
+     `upload`, on the first boot after a deploy (`apps/cms-*/src/utils/role-grants.*`). It only
+     adds missing grants; a grant in that list that you switch off comes back on the next deploy, so
+     remove it from the list instead. Upload's `destroy` stays off: uploaded files have no owner
+     yet, so it would let any user delete any file. Each user sees and edits only their own
+     documents (README, "Ownership").
 
    Anyone can sign up from the PWA. To close sign-ups, turn off "Enable sign-ups" under
    Settings → Users & Permissions → Advanced settings. Content created before ownership has no
