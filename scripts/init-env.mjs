@@ -29,7 +29,7 @@ const fill = (template, values = {}) =>
   );
 
 const deployments = {
-  dev: { PUBLIC_URL: 'https://api-dev.sitlab.dev', DATABASE_NAME: 'sitlab_dev' },
+  dev: { PUBLIC_URL: 'https://api-dev.sitlab.dev', DATABASE_NAME: 'sitlab_dev', SIGNUP_CONFIRMED_URL: 'https://dev.sitlab.dev/#/confirmed' },
   production: { PUBLIC_URL: 'https://api.sitlab.dev', DATABASE_NAME: 'sitlab_prod' },
 };
 const flag = process.argv.indexOf('--deploy');

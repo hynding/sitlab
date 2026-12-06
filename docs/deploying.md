@@ -64,6 +64,7 @@ Variables, in each environment:
 | --- | --- | --- |
 | `API_URL` | `https://api-dev.sitlab.dev` | `https://api.sitlab.dev` |
 | `PHP_BIN` | optional, default `/usr/local/php83/bin/php` if present, else `php` | optional |
+| `TURNSTILE_SITE_KEY` | the Cloudflare Turnstile site key for the sign-up captcha | its own key, or the same widget with both hostnames |
 
 `API_URL` is compiled into the PWA as `VITE_CMS_PHP_URL`. Never set a `VITE_*_TOKEN` for a deployed
 build: anything `VITE_` ends up in the public JavaScript.
@@ -78,13 +79,32 @@ node scripts/init-env.mjs --deploy dev          # writes apps/cms-php/.env.dev
 node scripts/init-env.mjs --deploy production   # writes apps/cms-php/.env.production
 ```
 
-Both files are git-ignored. Fill in `DATABASE_USERNAME` and `DATABASE_PASSWORD` in each, then upload
-them:
+Both files are git-ignored. Fill in `DATABASE_USERNAME` and `DATABASE_PASSWORD` in each, and the
+sign-up settings (below), then upload them:
 
 ```sh
 gh secret set ENV_FILE --env dev        < apps/cms-php/.env.dev
 gh secret set ENV_FILE --env production < apps/cms-php/.env.production
 ```
+
+### Sign-ups
+
+A new account must pass a captcha and then confirm its email address before it can sign in, so
+nobody gets the Authenticated role's editing grants without both (`config/signup.php`):
+
+- `TURNSTILE_SECRET_KEY`: create a Turnstile widget at https://dash.cloudflare.com → Turnstile for
+  the PWA's hostname (dev.sitlab.dev). Its secret key goes here, its site key in the
+  `TURNSTILE_SITE_KEY` variable. With the secret set and no site key, nobody can sign up.
+- `SIGNUP_EMAIL_CONFIRMATION=true`, `SIGNUP_CONFIRMED_URL` (the PWA's `#/confirmed` page; the
+  script fills it in) and `EMAIL_FROM`.
+- `SMTP_*`: a DreamHost mailbox for `EMAIL_FROM` (panel → Mail → Manage Email), host
+  `smtp.dreamhost.com`, port 465, the full address as username. Without `SMTP_HOST` the CMS falls
+  back to sending directly, which shared hosting blocks.
+
+The CMS applies these on boot to Settings → Users & Permissions → Advanced settings ("Enable email
+confirmation", the redirect URL) and to the email templates' From address; changing them in the
+admin lasts until the next deploy. Accounts that existed before keep working: they were created
+confirmed.
 
 The script never overwrites an existing file. Keep both files somewhere safe (a password manager):
 rotating `ENCRYPTION_KEY` or `API_TOKEN_SALT` later breaks stored data and tokens.
@@ -111,8 +131,9 @@ rotating `ENCRYPTION_KEY` or `API_TOKEN_SALT` later breaks stored data and token
      yet, so it would let any user delete any file. Each user sees and edits only their own
      documents (README, "Ownership").
 
-   Anyone can sign up from the PWA. To close sign-ups, turn off "Enable sign-ups" under
-   Settings → Users & Permissions → Advanced settings. Content created before ownership has no
+   Anyone can sign up from the PWA, behind a captcha and an emailed confirmation link ("Sign-ups"
+   above). To close sign-ups, turn off "Enable sign-ups" under Settings → Users & Permissions →
+   Advanced settings. Content created before ownership has no
    owner, so nobody sees it in the PWA until you set its Owner in the admin panel.
 4. Check https://api-dev.sitlab.dev/api/stories and https://dev.sitlab.dev, then repeat with `main`
    for production.

@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import { ensureRoleGrants } from './utils/role-grants';
+import { ensureSignupSettings } from './utils/signup-settings';
 
 export default {
   /**
@@ -18,7 +19,8 @@ export default {
    * run jobs, or perform some special logic.
    */
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
-    // the Authenticated role's grants live in code (src/utils/role-grants.ts)
+    // what a signed-in user may do, and who gets to be one, live in code and config/signup.ts
     await ensureRoleGrants(strapi);
+    await ensureSignupSettings(strapi);
   },
 };

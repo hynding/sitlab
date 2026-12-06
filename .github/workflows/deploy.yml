@@ -128,6 +128,8 @@ jobs:
         env:
           VITE_CMS_PHP_URL: ${{ vars.API_URL }}
           VITE_CMS_DEFAULT: php
+          # the sign-up captcha; its secret key is TURNSTILE_SECRET_KEY in ENV_FILE
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
         run: |
           npm ci
           npm run build

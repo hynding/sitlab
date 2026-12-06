@@ -4,10 +4,11 @@ export type Route =
   | { name: 'stories' }
   | { name: 'signin' }
   | { name: 'signup' }
+  | { name: 'confirmed' }
   | { name: 'story'; id: string }
   | { name: 'screenplay'; id: string }
 
-const simple = ['stories', 'signin', 'signup'] as const
+const simple = ['stories', 'signin', 'signup', 'confirmed'] as const
 
 export function currentRoute(): Route {
   const path = window.location.hash.replace(/^#\/?/, '')

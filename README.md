@@ -59,7 +59,10 @@ Create an admin in each CMS on first visit. The content API is closed by default
 an API token in each admin (Settings > API Tokens) and put it in `apps/web/.env.local`
 (see `apps/web/.env.example`).
 
-To edit in the PWA, sign up from it. Both CMSs grant the Authenticated role what the PWA needs when
+To edit in the PWA, sign up from it. On a deployed app, sign-up asks for a captcha (Cloudflare
+Turnstile, `src/middlewares/captcha.*`) and the new account cannot sign in until its email is confirmed
+(`config/signup.*`, `src/utils/signup-settings.*`; docs/deploying.md, "Sign-ups"); locally both are
+off. Both CMSs grant the Authenticated role what the PWA needs when
 they boot (`src/utils/role-grants.{php,ts}`): `find`, `findOne`, `create`, `update` and `delete` on
 Story, Character, Character-arc, Plot-line, Scene and Source, and Upload's `upload` (for storyboard
 images). Bootstrap only adds missing grants, never removes any; to take one away for good, remove it

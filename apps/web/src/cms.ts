@@ -322,18 +322,39 @@ export const listCharacters = (backend: Backend) =>
       ]),
   )
 
-type AuthResponse = { jwt: string; user: User }
+type AuthResponse = { jwt?: string; user: User }
 
-async function authenticate(backend: Backend, path: string, body: object): Promise<Session> {
-  const res = await send(backend, path, { method: 'POST', body: JSON.stringify(body) }, '')
-  const { jwt, user } = await parse<AuthResponse>(res)
+function startSession({ jwt, user }: { jwt: string; user: User }): Session {
   const session = { jwt, user: { id: user.id, documentId: user.documentId, username: user.username, email: user.email } }
   setSession(session)
   return session
 }
 
-export const signUp = (backend: Backend, username: string, email: string, password: string) =>
-  authenticate(backend, '/auth/local/register', { username, email, password })
+async function authenticate(backend: Backend, path: string, body: object): Promise<Session> {
+  const res = await send(backend, path, { method: 'POST', body: JSON.stringify(body) }, '')
+  const { jwt, user } = await parse<AuthResponse>(res)
+  if (!jwt) throw new CmsError(400, 'Your account email is not confirmed')
+  return startSession({ jwt, user })
+}
+
+/**
+ * Creates an account. Returns the session, or null when the CMS asks the new user to confirm their
+ * email first (it then answers without a jwt). `captcha` is the Turnstile token, when there is one.
+ */
+export async function signUp(backend: Backend, username: string, email: string, password: string, captcha: string | null): Promise<Session | null> {
+  const res = await send(
+    backend,
+    '/auth/local/register',
+    { method: 'POST', body: JSON.stringify({ username, email, password }), headers: captcha ? { 'X-Captcha-Token': captcha } : {} },
+    '',
+  )
+  const { jwt, user } = await parse<AuthResponse>(res)
+  return jwt ? startSession({ jwt, user }) : null
+}
+
+/** Sends the confirmation email again. */
+export const resendConfirmation = (backend: Backend, email: string) =>
+  send(backend, '/auth/send-email-confirmation', { method: 'POST', body: JSON.stringify({ email }) }, '').then((res) => parse<unknown>(res))
 
 export const signIn = (backend: Backend, identifier: string, password: string) =>
   authenticate(backend, '/auth/local', { identifier, password })
