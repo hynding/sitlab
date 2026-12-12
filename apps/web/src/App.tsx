@@ -48,7 +48,7 @@ function App() {
             </>
           ) : (
             <>
-              <a href="#/signin" aria-current={route.name === 'signin' ? 'page' : undefined}>
+              <a href="#/signin" aria-current={route.name === 'signin' || route.name === 'confirmed' ? 'page' : undefined}>
                 Sign in
               </a>
               <a className="button" href="#/signup">
@@ -77,6 +77,7 @@ function App() {
         {route.name === 'story' && <StoryWorkspace key={route.id} id={route.id} backend={backend} signedIn={session !== null} />}
         {route.name === 'screenplay' && <Screenplay key={route.id} id={route.id} backend={backend} signedIn={session !== null} />}
         {(route.name === 'signin' || route.name === 'signup') && <Auth key={route.name} mode={route.name} backend={backend} />}
+        {route.name === 'confirmed' && <Auth key="confirmed" mode="signin" backend={backend} confirmed />}
       </main>
     </>
   )
