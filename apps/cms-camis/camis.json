@@ -590,5 +590,55 @@
         }
       ]
     }
+  ],
+  "middlewares": [
+    {
+      "name": "StoryOwnedLinks",
+      "contentType": "Story",
+      "actions": [
+        "create",
+        "update"
+      ]
+    },
+    {
+      "name": "CharacterOwnedLinks",
+      "contentType": "Character",
+      "actions": [
+        "create",
+        "update"
+      ]
+    },
+    {
+      "name": "CharacterArcOwnedLinks",
+      "contentType": "CharacterArc",
+      "actions": [
+        "create",
+        "update"
+      ]
+    },
+    {
+      "name": "PlotLineOwnedLinks",
+      "contentType": "PlotLine",
+      "actions": [
+        "create",
+        "update"
+      ]
+    },
+    {
+      "name": "SceneOwnedLinks",
+      "contentType": "Scene",
+      "actions": [
+        "create",
+        "update"
+      ]
+    },
+    {
+      "name": "SourceOwnedLinks",
+      "contentType": "Source",
+      "actions": [
+        "create",
+        "update"
+      ]
+    }
   ]
 }
