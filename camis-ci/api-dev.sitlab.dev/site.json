@@ -1,0 +1,27 @@
+{
+  "domain": "api-dev.sitlab.dev",
+  "source": {
+    "repo": "hynding/sitlab",
+    "path": "apps/cms-camis",
+    "ref": "local"
+  },
+  "camis": {
+    "ref": "1b9d2ab234084c28d79059535473d22ae89aff53"
+  },
+  "strapiPhp": {
+    "ref": "19c506190ab793341942e61368f0de1f61d4eb3a",
+    "path": "apps/cms-php"
+  },
+  "php": "8.3.0",
+  "checks": [
+    {
+      "path": "/up",
+      "status": 200
+    }
+  ],
+  "conformance": {
+    "cmd": "node conformance/run.mjs --only camis",
+    "urlEnv": "CMS_CAMIS_URL",
+    "tokenEnv": "CMS_CAMIS_TOKEN"
+  }
+}

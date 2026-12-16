@@ -2,3 +2,5 @@ node_modules
 .DS_Store
 .tmp
 *.log
+/camis-ci/.work/
+/camis-ci/.cache/

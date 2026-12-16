@@ -1,0 +1,38 @@
+name: CAMIS backend
+
+# Builds apps/cms-camis at camis-ci/api-dev.sitlab.dev/site.json's CAMIS commit and runs the
+# conformance suite against it, on every pull request and push. No secrets and no deploy:
+# the private deploy repo pins only Sitlab commits this workflow passed.
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: camis-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.13.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+          extensions: pdo_sqlite, mbstring, openssl
+      - run: camis-ci/scripts/ci.sh
