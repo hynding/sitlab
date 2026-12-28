@@ -10,7 +10,7 @@
  * Environment:
  *   CMS_PHP_URL    default http://localhost:1337   (apps/cms-php, strapi-php)
  *   CMS_NODE_URL   default http://localhost:1338   (apps/cms-node, Strapi)
- *   CMS_CAMIS_URL  default http://localhost:1339   (apps/cms-camis, CAMIS)
+ *   CMS_CAMIS_URL  default http://localhost:1339   (a CAMIS build of this model)
  *   CMS_<NAME>_TOKEN
  *                 a full-access API token for that backend, used instead of signing in to its
  *                 admin.
