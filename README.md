@@ -106,8 +106,8 @@ Both CMS apps use SQLite (`apps/*/.tmp/data.db`) for now. The deployed app will 
 `DATABASE_CLIENT=mysql` and the `DATABASE_*` connection variables; the Node app also needs the
 `mysql2` package then.
 
-`dev` and `main` deploy cms-php and the PWA to DreamHost through GitHub Actions; see
-[docs/deploying.md](docs/deploying.md).
+`main` deploys cms-php and the PWA to DreamHost through GitHub Actions, and `dev` deploys the PWA
+only; see [docs/deploying.md](docs/deploying.md).
 
 ## Ownership
 
