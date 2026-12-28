@@ -4,7 +4,7 @@
 
 | Branch | GitHub environment | cms-php | web |
 | --- | --- | --- | --- |
-| `dev` | `dev` | `~/domains/dev/sitlab/api-dev` (https://api-dev.sitlab.dev) | `~/domains/dev/sitlab/dev` (https://dev.sitlab.dev) |
+| `dev` | `dev` | not from here: https://api-dev.sitlab.dev runs on CAMIS and ships from a separate deploy repository | `~/domains/dev/sitlab/dev` (https://dev.sitlab.dev) |
 | `main` | `production` | `~/domains/dev/sitlab/api` (https://api.sitlab.dev) | `~/domains/dev/sitlab/www` (https://www.sitlab.dev) |
 
 "Run workflow" (Actions tab) redeploys a branch the same way. `apps/cms-node` is never deployed: it
