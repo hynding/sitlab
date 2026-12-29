@@ -18,7 +18,7 @@ updates the tables for the content model.
 ## Publishing dev's web app from your machine
 
 The deploy job publishes dev's PWA with `scripts/publish-web.sh dev`, and the same script publishes it
-from your machine when Actions is slow or out of minutes. It needs bash, git, rsync, Node 22 and gh.
+from your machine when Actions is slow or out of minutes. It needs bash, git, rsync, gh and Node 22 to 26 (the range in package.json).
 Its settings are one file each in `~/.config/sitlab/dev/`, readable by you alone (`chmod 600`):
 `ssh-host`, `ssh-user`, `ssh-key` (the private deploy key), `known-hosts` (the host's pinned key line),
 `web-path` (the `WEB_PATH` folder, absolute or relative to the user's home), `api-url` and
