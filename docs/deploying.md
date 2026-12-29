@@ -15,6 +15,27 @@ A deploy builds cms-php on the runner (`composer install --no-dev`, the admin pa
 `.env` from the `ENV_FILE` secret and runs `php bin/strapi migrations:run`, which also creates or
 updates the tables for the content model.
 
+## Publishing dev's web app from your machine
+
+The deploy job publishes dev's PWA with `scripts/publish-web.sh dev`, and the same script publishes it
+from your machine when Actions is slow or out of minutes. It needs bash, git, rsync, Node 22 and gh.
+Its settings are one file each in `~/.config/sitlab/dev/`, readable by you alone (`chmod 600`):
+`ssh-host`, `ssh-user`, `ssh-key` (the private deploy key), `known-hosts` (the host's pinned key line),
+`web-path` (the `WEB_PATH` folder, absolute or relative to the user's home), `api-url` and
+`turnstile-site-key` (the `dev` environment's `API_URL` and `TURNSTILE_SITE_KEY` variables, which
+`gh variable get NAME --env dev` prints), and optionally `site-url` (https://dev.sitlab.dev).
+
+```sh
+scripts/publish-web.sh dev               # build, check, show what changes, ask, publish
+scripts/publish-web.sh dev --rollback    # put back the build that was live before
+```
+
+It publishes only what `origin/dev` holds in `apps/web`, and refuses to run while a deploy run for
+`dev` is queued or running on GitHub, so the two never copy at the same time. Before it changes
+anything it checks that the web folder holds a Sitlab build and no API app, stops if the site key is
+missing or looks like the secret key, and shows what the copy would add, change and delete. It keeps
+the build that was live in `.<folder>.previous` beside the web folder, which `--rollback` copies back.
+
 ## One-time DreamHost setup
 
 1. **Web directories** (Panel → Websites → Manage, each site's settings): the two API sites must

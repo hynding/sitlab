@@ -129,7 +129,9 @@ jobs:
           # Apache serves the bundle's files straight from public/admin (see public/.htaccess)
           cp -R build public/admin
 
+      # dev's web app is built and published by scripts/publish-web.sh (the last step); production's here.
       - name: Build web
+        if: github.ref_name == 'main'
         working-directory: apps/web
         env:
           VITE_CMS_PHP_URL: ${{ vars.API_URL }}
@@ -188,6 +190,7 @@ jobs:
           "
 
       - name: Deploy web
+        if: github.ref_name == 'main'
         env:
           WEB_PATH: ${{ secrets.WEB_PATH }}
         run: |
@@ -195,3 +198,15 @@ jobs:
             -e "ssh -i ~/.ssh/id_deploy" \
             --exclude '/.well-known/' \
             apps/web/dist/ "$SSH_TARGET:$WEB_PATH/"
+
+      # The same script publishes dev from your own machine, without Actions (docs/deploying.md).
+      - name: Build and publish web
+        if: github.ref_name == 'dev'
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          WEB_PATH: ${{ secrets.WEB_PATH }}
+          API_URL: ${{ vars.API_URL }}
+          TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+          YES: '1'
+        run: SSH_KEY_FILE="$HOME/.ssh/id_deploy" SSH_KNOWN_HOSTS_FILE="$HOME/.ssh/known_hosts" scripts/publish-web.sh dev
